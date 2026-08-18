@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Clip Clipper — Potong Video YouTube Otomatis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: '#FF0000',
+                        dark: '#0F172A',
+                        card: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); }
+        .input-glow:focus { box-shadow: 0 0 0 2px rgba(255,0,0,0.4); }
+        .btn-primary { background: linear-gradient(135deg, #FF0000, #E50000); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255,0,0,0.35); }
+        .card { background: rgba(30,41,59,0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+        .loader { border: 3px solid rgba(255,255,255,0.1); border-top-color: #FF0000; border-radius: 50%; width: 36px; height: 36px; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        input[type="range"] { accent-color: #FF0000; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen font-sans antialiased">
+
+<!-- Header -->
+<header class="border-b border-white/5 backdrop-blur-md bg-black/30 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red flex items-center justify-center shadow-lg">
+                <i class="fa-brands fa-youtube text-white text-xl"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight">YT Clip Clipper</span>
+        </div>
+        <p class="text-sm text-slate-400 hidden md:block">Potong & Bagikan Bagian Video Favoritmu</p>
+    </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-10">
+    <!-- Hero -->
+    <div class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+            Potong Video YouTube <span class="text-red">Langsung Dari Link</span>
+        </h1>
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto">Masukkan link YouTube → atur waktu mulai & selesai → dapatkan link clip langsung! Tanpa unduh, tanpa software.</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card rounded-3xl p-6 md:p-10 mb-8 shadow-xl">
+        <!-- Input Link -->
+        <div class="mb-8">
+            <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-link text-red"></i> Tempel Link YouTube
+            </label>
+            <div class="relative">
+                <input 
+                    type="url" id="ytLink" 
+                    placeholder="Contoh: https://www.youtube.com/watch?v=abc123..."
+                    class="w-full bg-slate-800/50 border border-slate-600 rounded-xl px-5 py-4 text-lg focus:outline-none input-glow transition-all"
+                >
+                <button id="pasteBtn" class="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm transition-all">
+                    <i class="fa-solid fa-paste mr-1"></i> Tempel
+                </button>
+            </div>
+        </div>
+
+        <!-- Waktu Mulai & Selesai -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div>
+                <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-play text-green-400"></i> Waktu Mulai
+                </label>
+                <div class="flex gap-2">
+                    <input type="number" id="startMin" placeholder="Menit" min="0" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                    <input type="number" id="startSec" placeholder="Detik" min="0" max="59" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                </div>
+            </div>
+            <div>
+                <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-stop text-red-400"></i> Waktu Selesai
+                </label>
+                <div class="flex gap-2">
+                    <input type="number" id="endMin" placeholder="Menit" min="0" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                    <input type="number" id="endSec" placeholder="Detik" min="0" max="59" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                </div>
+            </div>
+        </div>
+
+        <!-- Durasi Cepat -->
+        <div class="mb-8">
+            <label class="block text-lg font-semibold mb-3">Panjang Clip Cepat:</label>
+            <div class="flex flex-wrap gap-3">
+                <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="10">10 detik</button>
+                <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="30">30 detik</button>
+                <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="60">1 menit</button>
+                <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="120">2 menit</button>
+                <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="300">5 menit</button>
+            </div>
+        </div>
+
+        <!-- Tombol Buat Clip -->
+        <button id="createBtn" class="btn-primary w-full py-4 rounded-xl text-lg font-bold text-white">
+            <i class="fa-solid fa-scissors mr-2"></i> BUAT CLIP &nbsp;✨
+        </button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden card rounded-3xl p-8 text-center mb-8">
+        <div class="loader mx-auto mb-4"></div>
+        <p class="text-slate-400 text-lg">Sedang membuat link clip...</p>
+    </div>
+
+    <!-- Hasil -->
+    <div id="result" class="hidden card rounded-3xl p-6 md:p-10 shadow-xl">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-check-circle text-green-400"></i> Clip Berhasil Dibuat!
+        </h2>
+
+        <!-- Preview Video -->
+        <div id="videoContainer" class="rounded-xl overflow-hidden bg-black aspect-video mb-6 flex items-center justify-center">
+            <div class="text-center text-slate-400">
+                <i class="fa-solid fa-play-circle text-6xl mb-3 text-red/60"></i>
+                <p>Klik link di bawah untuk menonton clip</p>
+            </div>
+        </div>
+
+        <!-- Link Hasil -->
+        <div class="mb-6">
+            <label class="block text-lg font-semibold mb-2">Link Clip:</label>
+            <div class="flex gap-2">
+                <input id="clipLink" type="url" readonly class="flex-1 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 text-blue-400">
+                <button id="copyBtn" class="bg-green-600 hover:bg-green-500 px-5 py-3 rounded-xl font-semibold transition-all">
+                    <i class="fa-solid fa-copy mr-1"></i> Salin
+                </button>
+            </div>
+        </div>
+
+        <!-- Tombol Bagikan & Baru -->
+        <div class="flex flex-wrap gap-3">
+            <a id="shareWhatsApp" target="_blank" class="bg-green-600 hover:bg-green-500 px-5 py-3 rounded-xl font-semibold transition-all">
+                <i class="fa-brands fa-whatsapp mr-2"></i> Bagikan ke WhatsApp
+            </a>
+            <a id="shareTwitter" target="_blank" class="bg-sky-500 hover:bg-sky-400 px-5 py-3 rounded-xl font-semibold transition-all">
+                <i class="fa-brands fa-twitter mr-2"></i> Bagikan ke X/Twitter
+            </a>
+            <button id="newClip" class="bg-slate-700 hover:bg-slate-600 px-5 py-3 rounded-xl font-semibold transition-all">
+                <i class="fa-solid fa-plus mr-2"></i> Clip Baru
+            </button>
+        </div>
+    </div>
+
+    <!-- Cara Kerja -->
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card p-6 rounded-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-red/20 flex items-center justify-center">
+                <i class="fa-solid fa-paste text-red text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">1. Tempel Link</h3>
+            <p class="text-slate-400 text-sm">Salin link YouTube dan tempel di kolom atas</p>
+        </div>
+        <div class="card p-6 rounded-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-red/20 flex items-center justify-center">
+                <i class="fa-solid fa-clock text-red text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">2. Atur Waktu</h3>
+            <p class="text-slate-400 text-sm">Tentukan kapan mulai dan kapan selesai</p>
+        </div>
+        <div class="card p-6 rounded-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-red/20 flex items-center justify-center">
+                <i class="fa-solid fa-link text-red text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">3. Dapatkan Clip</h3>
+            <p class="text-slate-400 text-sm">Klik buat → langsung dapat link, siap dibagikan!</p>
+        </div>
+    </div>
+</main>
+
+<footer class="border-t border-white/5 py-6 text-center text-slate-500 text-sm mt-16">
+    <p>© 2026 YT Clip Clipper — Tidak menyimpan video, hanya membuat link dengan waktu mulai & selesai</p>
+</footer>
+
+<script>
+const ytLink = document.getElementById('ytLink');
+const pasteBtn = document.getElementById('pasteBtn');
+const startMin = document.getElementById('startMin');
+const startSec = document.getElementById('startSec');
+const endMin = document.getElementById('endMin');
+const endSec = document.getElementById('endSec');
+const createBtn = document.getElementById('createBtn');
+const loading = document.getElementById('loading');
+const result = document.getElementById('result');
+const clipLink = document.getElementById('clipLink');
+const copyBtn = document.getElementById('copyBtn');
+const shareWhatsApp = document.getElementById('shareWhatsApp');
+const shareTwitter = document.getElementById('shareTwitter');
+const newClip = document.getElementById('newClip');
+const videoContainer = document.getElementById('videoContainer');
+const durationBtns = document.querySelectorAll('.duration-btn');
+
+let finalUrl = '';
+
+// Tempel dari clipboard
+pasteBtn.addEventListener('click', async () => {
+    try {
+        const text = await navigator.clipboard.readText();
+        if (text) ytLink.value = text;
+    } catch (e) {
+        alert('Tekan Ctrl+V untuk menempelkan link');
+    }
+});
+
+// Tombol durasi cepat
+durationBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const sec = parseInt(btn.dataset.sec);
+        endMin.value = Math.floor(sec / 60);
+        endSec.value = sec % 60;
+    });
+});
+
+// Ekstrak Video ID dari berbagai format link YouTube
+function getVideoId(url) {
+    if (!url) return null;
+    let id = null;
+    // Format: youtube.com/watch?v=xxx
+    const match1 = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+    if (match1) id = match1[1];
+    // Format: youtu.be/xxx
+    if (!id) {
+        const match2 = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        if (match2) id = match2[1];
+    }
+    // Format: youtube.com/embed/xxx
+    if (!id) {
+        const match3 = url.match(/embed\/([a-zA-Z0-9_-]{11})/);
+        if (match3) id = match3[1];
+    }
+    return id;
+}
+
+// Konversi menit+detik ke total detik
+function timeToSeconds(minEl, secEl) {
+    const m = parseInt(minEl.value) || 0;
+    const s = parseInt(secEl.value) || 0;
+    return m * 60 + s;
+}
+
+// Buat Clip
+createBtn.addEventListener('click', async () => {
+    const url = ytLink.value.trim();
+    const videoId = getVideoId(url);
+    
+    if (!videoId) {
+        alert('⚠️ Masukkan link YouTube yang valid!\nContoh: https://www.youtube.com/watch?v=abc123xyz');
+        ytLink.focus();
+        return;
+    }
+
+    const startTime = timeToSeconds(startMin, startSec);
+    const endTime = timeToSeconds(endMin, endSec);
+
+    if (endTime <= startTime) {
+        alert('⚠️ Waktu selesai harus lebih besar dari waktu mulai!');
+        return;
+    }
+
+    // Tampilkan loading
+    loading.classList.remove('hidden');
+    result.classList.add('hidden');
+    createBtn.disabled = true;
+
+    // Simulasi proses sebentar
+    await new Promise(r => setTimeout(r, 800));
+
+    // Buat URL embed dengan waktu mulai dan selesai
+    finalUrl = `https://www.youtube.com/embed/${videoId}?start=${startTime}&end=${endTime}&autoplay=0`;
+    
+    // Tampilkan hasil
+    clipLink.value = finalUrl;
+    
+    // Ganti container dengan preview
+    videoContainer.innerHTML = `<iframe src="${finalUrl}" class="w-full h-full" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+    
+    // Update link share
+    const shareText = encodeURIComponent('Lihat clip ini: ' + finalUrl);
+    shareWhatsApp.href = `https://wa.me/?text=${shareText}`;
+    shareTwitter.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(finalUrl)}&text=${encodeURIComponent('Lihat clip ini!')}`;
+
+    loading.classList.add('hidden');
+    result.classList.remove('hidden');
+    createBtn.disabled = false;
+});
+
+// Salin link
+copyBtn.addEventListener('click', () => {
+    clipLink.select();
+    navigator.clipboard.writeText(clipLink.value).then(() => {
+        copyBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Disalin!';
+        copyBtn.classList.add('bg-green-500');
+        setTimeout(() => {
+            copyBtn.innerHTML = '<i class="fa-solid fa-copy mr-1"></i> Salin';
+            copyBtn.classList.remove('bg-green-500');
+        }, 2000);
+    });
+});
+
+// Clip Baru
+newClip.addEventListener('click', () => {
+    ytLink.value = '';
+    startMin.value = '';
+    startSec.value = '';
+    endMin.value = '';
+    endSec.value = '';
+    result.classList.add('hidden');
+    loading.classList.add('hidden');
+    finalUrl = '';
+    ytLink.focus();
+});
+</script>
+</body>
+</html>
