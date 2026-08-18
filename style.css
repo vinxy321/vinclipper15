@@ -1,0 +1,61 @@
+body {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+}
+
+.input-glow:focus {
+    box-shadow: 0 0 0 2px rgba(255,0,0,0.4);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FF0000, #E50000);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255,0,0,0.35);
+}
+
+.card {
+    background: rgba(30,41,59,0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.loader {
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #FF0000;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+input[type="range"] {
+    accent-color: #FF0000;
+}
+
+.topic-card {
+    transition: all 0.3s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.2);
+    border-color: #8B5CF6;
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.tab-active {
+    background: rgba(139,92,246,0.2);
+    border-bottom: 2px solid #8B5CF6;
+}

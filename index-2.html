@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Clip Clipper + Topik FYP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: '#FF0000',
+                        purple: '#8B5CF6',
+                        dark: '#0F172A',
+                        card: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-100 min-h-screen font-sans antialiased">
+
+<header class="border-b border-white/5 backdrop-blur-md bg-black/30 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red flex items-center justify-center shadow-lg">
+                <i class="fa-brands fa-youtube text-white text-xl"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight">YT Clip Clipper</span>
+        </div>
+        <p class="text-sm text-slate-400 hidden md:block">Potong Video + Ide Konten Viral</p>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap mb-8 border-b border-slate-700">
+        <button id="tabClipper" class="px-6 py-3 text-lg font-semibold tab-active rounded-t-lg transition-all">
+            <i class="fa-solid fa-scissors mr-2"></i> Clip Clipper
+        </button>
+        <button id="tabTopic" class="px-6 py-3 text-lg font-semibold text-slate-400 hover:text-white transition-all">
+            <i class="fa-solid fa-fire mr-2 text-orange-400"></i> Rekomendasi Topik FYP
+        </button>
+    </div>
+
+    <!-- CLIP CLIPPER SECTION -->
+    <section id="sectionClipper">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+                Potong Video YouTube <span class="text-red">Langsung Dari Link</span>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Masukkan link → atur waktu → dapatkan link clip siap dibagikan!</p>
+        </div>
+
+        <div class="card rounded-3xl p-6 md:p-10 mb-8 shadow-xl">
+            <div class="mb-8">
+                <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-link text-red"></i> Tempel Link YouTube
+                </label>
+                <div class="relative">
+                    <input type="url" id="ytLink" placeholder="https://www.youtube.com/watch?v=abc123..."
+                        class="w-full bg-slate-800/50 border border-slate-600 rounded-xl px-5 py-4 text-lg focus:outline-none input-glow transition-all">
+                    <button id="pasteBtn" class="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm transition-all">
+                        <i class="fa-solid fa-paste mr-1"></i> Tempel
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-play text-green-400"></i> Waktu Mulai
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="number" id="startMin" placeholder="Menit" min="0" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                        <input type="number" id="startSec" placeholder="Detik" min="0" max="59" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-stop text-red-400"></i> Waktu Selesai
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="number" id="endMin" placeholder="Menit" min="0" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                        <input type="number" id="endSec" placeholder="Detik" min="0" max="59" class="w-1/2 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 focus:outline-none input-glow">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-lg font-semibold mb-3">Panjang Clip Cepat:</label>
+                <div class="flex flex-wrap gap-3">
+                    <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="10">10 detik</button>
+                    <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="30">30 detik</button>
+                    <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="60">1 menit</button>
+                    <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="120">2 menit</button>
+                    <button class="duration-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-all" data-sec="300">5 menit</button>
+                </div>
+            </div>
+
+            <button id="createBtn" class="btn-primary w-full py-4 rounded-xl text-lg font-bold text-white">
+                <i class="fa-solid fa-scissors mr-2"></i> BUAT CLIP &nbsp;✨
+            </button>
+        </div>
+
+        <div id="loading" class="hidden card rounded-3xl p-8 text-center mb-8">
+            <div class="loader mx-auto mb-4"></div>
+            <p class="text-slate-400 text-lg">Sedang membuat link clip...</p>
+        </div>
+
+        <div id="result" class="hidden card rounded-3xl p-6 md:p-10 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-check-circle text-green-400"></i> Clip Berhasil Dibuat!
+            </h2>
+            <div id="videoContainer" class="rounded-xl overflow-hidden bg-black aspect-video mb-6 flex items-center justify-center">
+                <div class="text-center text-slate-400">
+                    <i class="fa-solid fa-play-circle text-6xl mb-3 text-red/60"></i>
+                    <p>Klik link di bawah untuk menonton clip</p>
+                </div>
+            </div>
+            <div class="mb-6">
+                <label class="block text-lg font-semibold mb-2">Link Clip:</label>
+                <div class="flex gap-2">
+                    <input id="clipLink" type="url" readonly class="flex-1 bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 text-blue-400">
+                    <button id="copyBtn" class="bg-green-600 hover:bg-green-500 px-5 py-3 rounded-xl font-semibold transition-all">
+                        <i class="fa-solid fa-copy mr-1"></i> Salin
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a id="shareWhatsApp" target="_blank" class="bg-green-600 hover:bg-green-500 px-5 py-3 rounded-xl font-semibold transition-all">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+                <a id="shareTwitter" target="_blank" class="bg-sky-500 hover:bg-sky-400 px-5 py-3 rounded-xl font-semibold transition-all">
+                    <i class="fa-brands fa-twitter mr-2"></i> X/Twitter
+                </a>
+                <button id="newClip" class="bg-slate-700 hover:bg-slate-600 px-5 py-3 rounded-xl font-semibold transition-all">
+                    <i class="fa-solid fa-plus mr-2"></i> Clip Baru
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIK FYP SECTION -->
+    <section id="sectionTopic" class="hidden">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+                🔥 Rekomendasi Topik <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Berpotensi FYP/VIRAL</span>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Konten yang paling banyak dicari — Update 2026</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-8">
+            <button class="filter-btn bg-purple-600 px-4 py-2 rounded-lg font-semibold" data-filter="all">Semua</button>
+            <button class="filter-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold" data-filter="trending">🔥 Trending</button>
+            <button class="filter-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold" data-filter="ai">🤖 AI & Teknologi</button>
+            <button class="filter-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold" data-filter="edu">📚 Edukasi</button>
+            <button class="filter-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold" data-filter="lifestyle">✨ Lifestyle</button>
+            <button class="filter-btn bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold" data-filter="money">💰 Uang & Bisnis</button>
+        </div>
+
+        <div id="topicsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="trending ai">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-red/20 text-red font-semibold">🔥 TRENDING</span>
+                    <span class="text-2xl">🤖</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Trik AI yang Belum Banyak Orang Tahu</h3>
+                <p class="text-slate-400 text-sm mb-3">Tutorial pakai AI untuk bikin konten, desain, tulisan, atau video dalam hitungan menit.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#AI</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Tips</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Teknologi</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="money trending">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-green-500/20 text-green-400 font-semibold">💰 BISNIS</span>
+                    <span class="text-2xl">💸</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Cara Cari Uang Online Tanpa Modal Besar</h3>
+                <p class="text-slate-400 text-sm mb-3">Peluang freelance, affiliate, jualan digital — yang bisa mulai dari HP saja.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#UangOnline</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Bisnis</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Pemula</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="lifestyle trending">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-pink-500/20 text-pink-400 font-semibold">✨ VIRAL</span>
+                    <span class="text-2xl">🧠</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Kebiasaan Kecil yang Mengubah Hidup</h3>
+                <p class="text-slate-400 text-sm mb-3">Tips produktivitas, mindset, kebiasaan pagi/malam yang bikin hidup lebih teratur.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Motivasi</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Hidup</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Produktivitas</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="edu">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-blue-500/20 text-blue-400 font-semibold">📚 EDUKASI</span>
+                    <span class="text-2xl">🧠</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Fakta Unik & Menarik yang Jarang Diketahui</h3>
+                <p class="text-slate-400 text-sm mb-3">Fakta sains, sejarah, hewan, atau hal-hal di sekitar kita yang bikin penasaran.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#FaktaUnik</span>
+                    <span class="tag bg-slate-700 text-slate-300">#TahukahKamu</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Pengetahuan</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="lifestyle">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-yellow-500/20 text-yellow-400 font-semibold">🎨 KREATIF</span>
+                    <span class="text-2xl">🎨</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Ide Dekorasi & Hemat Ruang Kamar Kecil</h3>
+                <p class="text-slate-400 text-sm mb-3">Ide DIY, tata letak, barang murah tapi estetik untuk kamar kos/rumah.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Dekorasi</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Kamar</span>
+                    <span class="tag bg-slate-700 text-slate-300">#DIY</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="ai trending">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-purple-500/20 text-purple-400 font-semibold">🤖 TEKNOLOGI</span>
+                    <span class="text-2xl">💻</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Website & Tools Gratis yang Wajib Kamu Tahu</h3>
+                <p class="text-slate-400 text-sm mb-3">Kumpulan situs gratis untuk edit foto, video, file, desain — sangat berguna!</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Website</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Gratis</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Tools</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="money">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-green-500/20 text-green-400 font-semibold">💰 KEUANGAN</span>
+                    <span class="text-2xl">📊</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Cara Atur Uang Gaji Biar Tidak Habis di Tengah Bulan</h3>
+                <p class="text-slate-400 text-sm mb-3">Tips budgeting, menabung, dan membedakan kebutuhan vs keinginan.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Keuangan</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Tabungan</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Gaji</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="lifestyle trending">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-orange-500/20 text-orange-400 font-semibold">🍳 FOOD</span>
+                    <span class="text-2xl">🍜</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Resep Makanan Simpel & Enak Modal Terjangkau</h3>
+                <p class="text-slate-400 text-sm mb-3">Masakan rumahan, bekal sekolah/kantor, camilan yang gampang dibuat.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Resep</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Masakan</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Makanan</span>
+                </div>
+            </div>
+            <div class="topic-card card rounded-2xl p-5 border border-transparent" data-category="edu trending">
+                <div class="flex justify-between items-start mb-3">
+                    <span class="tag bg-cyan-500/20 text-cyan-400 font-semibold">🧠 PSIKOLOGI</span>
+                    <span class="text-2xl">👀</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Tanda-tanda Seseorang Sedang Berbohong — Bahasa Tubuh</h3>
+                <p class="text-slate-400 text-sm mb-3">Fakta psikologi, bahasa tubuh, hal-hal yang bikin penonton penasaran sampai habis video.</p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="tag bg-slate-700 text-slate-300">#Psikologi</span>
+                    <span class="tag bg-slate-700 text-slate-300">#BahasaTubuh</span>
+                    <span class="tag bg-slate-700 text-slate-300">#Fakta</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card rounded-2xl p-6 md:p-8 border-l-4 border-purple-500">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb text-yellow-400"></i> Tips Agar Video Masuk FYP & Viral
+            </h3>
+            <ul class="space-y-3 text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-400 mt-1"></i><span><strong>3 Detik Pertama = Kunci!</strong> — Langsung beri pertanyaan atau hal menarik di awal video</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-400 mt-1"></i><span><strong>Durasi ideal 15–60 detik</strong> — Pendek, padat, langsung ke inti</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-400 mt-1"></i><span><strong>Pakai musik/suara yang sedang trending</strong> — Algoritma lebih mudah merekomendasikan</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-400 mt-1"></i><span><strong>Judul bikin penasaran</strong> — Pakai pertanyaan atau kata "Tahukah kamu...?"</span></li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-400 mt-1"></i><span><strong>Posting konsisten setiap hari</strong> — Semakin sering upload, semakin cepat algoritma mengenali akunmu</span></li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-white/5 py-6 text-center text-slate-500 text-sm mt-16">
+    <p>© 2026 YT Clip Clipper + Topik FYP — Bantu Kreator Indonesia Berkarya!</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
